@@ -34,6 +34,7 @@ if [ -s "$VCRY_STATE/seal-rotator/secret-id" ]; then
     sleep 2
   done
   echo "seal-up: seal agent healthy — fresh seal token in the sink"
+  compose rm -f volume-init # finished one-shot; a failed start keeps it, with its logs
 else
   echo "seal-up: seal plane identity not set up yet (make tf-seal && make rotator-bootstrap)"
 fi

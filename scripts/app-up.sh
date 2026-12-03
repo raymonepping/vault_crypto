@@ -15,6 +15,7 @@ for t in api web; do
 done
 
 "$VCRY_ROOT/scripts/compose.sh" app up -d
+"$VCRY_ROOT/scripts/compose.sh" app rm -f volume-init # finished one-shot
 echo "app-up: stack started"
 echo "  UI:      https://localhost:$(vcry_conf VCRY_PORT_WEB)/   (certificate from pki-classic-int; make trust-root to trust it)"
 echo "  API:     http://127.0.0.1:$(vcry_conf VCRY_PORT_API)/api/health"

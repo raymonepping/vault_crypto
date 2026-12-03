@@ -16,4 +16,5 @@ done
     echo "identity-up: Keycloak did not become healthy (make identity-logs)" >&2
     exit 1
   }
+"$VCRY_ROOT/scripts/compose.sh" identity rm -f identity-secrets-init # finished one-shot
 echo "identity-up: OpenLDAP and Keycloak ready (http://localhost:$(vcry_conf VCRY_PORT_KEYCLOAK))"

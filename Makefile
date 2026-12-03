@@ -224,6 +224,7 @@ app-down: ## (changes state) Stop the app stack
 app-rebuild: ## (changes state) Rebuild images and recreate those services: make app-rebuild [TARGETS="api web"]
 	@./scripts/app-build.sh $(TARGETS)
 	@./scripts/compose.sh app up -d --force-recreate $(or $(TARGETS),api web)
+	@./scripts/compose.sh app rm -f volume-init # recreated as a dependency; finished one-shot
 
 open: ## Print the UI, API and Vault addresses
 	@bash -c '. ./scripts/common.sh && \
